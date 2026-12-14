@@ -4,9 +4,13 @@ A Flask + Jinja2 + SQLite + Bootstrap web app for managing treks, trek staff,
 and trekkers, with role-based dashboards for Admin, Trek Staff, and Users.
 
 ## Setup
-
+### 1. Create a virtual environment
+### 2. Activate the environment (Windows)
+### 3. Install dependencies
+### 4. Run the application
 ```bash
 python -m venv venv
+
 venv\Scripts\activate        # Windows
 source venv/bin/activate     # macOS/Linux
 
@@ -14,7 +18,7 @@ pip install -r requirements.txt
 
 python app.py
 ```
-
+#### Open your browser and visit:
 Visit http://127.0.0.1:5000
 
 The database (`trekking.db`) and a default admin account are created
