@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ trek.name }}{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <a href="{{ url_for('user.browse_treks') }}" class="text-decoration-none text-muted small"><i class="bi bi-arrow-left"></i> Back to treks</a>
+
+  <div class="row g-5 mt-1">
+    <div class="col-lg-7">
+      <img src="{{ trek.image_url }}" class="img-fluid rounded-4 shadow" alt="{{ trek.name }}">
+      <h2 class="mt-4">{{ trek.name }}</h2>
+      <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }}</p>
+      <p class="mb-3">
+        <span class="difficulty-pill difficulty-{{ trek.difficulty }}">{{ trek.difficulty }}</span>
+        <span class="status-pill status-{{ trek.status }}">{{ trek.status }}</span>
+      </p>
+      <p>{{ trek.description or "An unforgettable trekking experience awaits — details coming soon." }}</p>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="bg-white rounded-4 shadow p-4">
+        <h5 class="mb-3">Trip Details</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-calendar-event text-forest"></i>
+            <strong>{{ trek.start_date.strftime('%d %b %Y') }}</strong> to <strong>{{ trek.end_date.strftime('%d %b %Y') }}</strong></li>
+          <li class="mb-2"><i class="bi bi-hourglass-split"></i> {{ trek.duration }} days</li>
+          <li class="mb-2"><i class="bi bi-people-fill"></i> {{ trek.available_slots }} of {{ trek.total_slots }} slots available</li>
+          {% if trek.assigned_staff %}
+          <li class="mb-2"><i class="bi bi-person-badge-fill"></i> Guide: {{ trek.assigned_staff.name }}</li>
+          {% endif %}
+        </ul>
+        <hr>
+        {% if already_booked %}
+          <div class="alert alert-success mb-0"><i class="bi bi-check-circle-fill"></i> You've already booked this trek.</div>
+        {% elif trek.status != 'Open' %}
+          <div class="alert alert-secondary mb-0">This trek is not currently open for booking.</div>
+        {% elif trek.available_slots <= 0 %}
+          <div class="alert alert-danger mb-0">Fully booked — check back for future dates.</div>
+        {% else %}
+          <form method="POST" action="{{ url_for('user.book_trek', trek_id=trek.id) }}">
+            <button class="btn btn-amber btn-lg w-100"><i class="bi bi-backpack2-fill"></i> Book This Trek</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

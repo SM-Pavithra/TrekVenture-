@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Register — TrekVenture{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="row g-0 auth-card">
+          <div class="col-md-5 auth-side d-none d-md-flex flex-column justify-content-center">
+            <i class="bi bi-person-plus-fill fs-1 text-warning mb-3"></i>
+            <h3 class="text-white">Join TrekVenture.</h3>
+            <p class="text-white-50">Sign up as a trekker to start booking adventures, or as trek staff to guide them (subject to admin approval).</p>
+          </div>
+          <div class="col-md-7 bg-white p-5">
+            <h3 class="mb-1">Create an account</h3>
+            <p class="text-muted mb-4">Admin accounts are pre-provisioned and cannot self-register.</p>
+            <form method="POST">
+              <div class="mb-3">
+                <label class="form-label">I am registering as</label>
+                <div class="d-flex gap-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="role" id="roleUser" value="user" checked>
+                    <label class="form-check-label" for="roleUser">Trekker (User)</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="role" id="roleStaff" value="staff">
+                    <label class="form-check-label" for="roleStaff">Trek Staff</label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control">
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  <input type="password" name="confirm_password" class="form-control" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-forest btn-lg w-100 mt-2">Create Account <i class="bi bi-arrow-right"></i></button>
+            </form>
+            <p class="text-center mt-4 mb-0 text-muted">Already have an account?
+              <a href="{{ url_for('auth.login') }}">Login</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

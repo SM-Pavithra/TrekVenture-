@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}TrekVenture — Trekking Management{% endblock %}
+
+{% block content %}
+<section class="hero" style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=80');">
+  <div class="container hero-content">
+    <div class="row">
+      <div class="col-lg-7">
+        <span class="badge-role mb-3 d-inline-block">Trekking Management, Simplified</span>
+        <h1 class="fw-bold">Plan. Approve. Trek.<br>All in one place.</h1>
+        <p class="lead mt-3">TrekVenture replaces spreadsheets and phone calls with a single platform for
+          trek organizers, guides, and adventurers — approvals, bookings, and trek history, streamlined.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-amber btn-lg">Get Started <i class="bi bi-arrow-right"></i></a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Login</a>
+          {% else %}
+            <a href="{{ url_for('auth.dashboard_redirect') }}" class="btn btn-amber btn-lg">Go to Dashboard <i class="bi bi-arrow-right"></i></a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Built for every role</h2>
+      <p class="section-sub">Purpose-built dashboards for organizers, staff, and trekkers.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 h-100 bg-white rounded-4 shadow-sm">
+          <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <h5>Admin</h5>
+          <p class="text-muted">Create and manage treks, approve staff, assign guides, and keep an eye on the whole operation.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 h-100 bg-white rounded-4 shadow-sm">
+          <div class="feature-icon"><i class="bi bi-compass-fill"></i></div>
+          <h5>Trek Staff</h5>
+          <p class="text-muted">Manage assigned treks, update slots and status, and track every participant in real time.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 h-100 bg-white rounded-4 shadow-sm">
+          <div class="feature-icon"><i class="bi bi-backpack2-fill"></i></div>
+          <h5>Trekkers</h5>
+          <p class="text-muted">Discover open treks, filter by difficulty and location, book instantly, and track your history.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured_treks %}
+<section class="section-pad" style="background:#fff;">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Open Treks Right Now</h2>
+      <p class="section-sub">A few adventures currently open for booking.</p>
+    </div>
+    <div class="row g-4">
+      {% for trek in featured_treks %}
+      <div class="col-md-4">
+        <div class="trek-card">
+          <img src="{{ trek.image_url }}" alt="{{ trek.name }}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="mb-0">{{ trek.name }}</h5>
+              <span class="difficulty-pill difficulty-{{ trek.difficulty }}">{{ trek.difficulty }}</span>
+            </div>
+            <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }} &middot; {{ trek.duration }} days</p>
+            <p class="small text-muted mb-3">{{ trek.available_slots }} of {{ trek.total_slots }} slots left</p>
+            {% if current_user.is_authenticated and current_user.role == 'user' %}
+              <a href="{{ url_for('user.trek_detail', trek_id=trek.id) }}" class="btn btn-forest btn-sm w-100">View & Book</a>
+            {% else %}
+              <a href="{{ url_for('auth.login') }}" class="btn btn-forest btn-sm w-100">Login to Book</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=900&q=80"
+             class="img-fluid rounded-4 shadow" alt="Hikers on a trail">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title">Why organizations choose TrekVenture</h2>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> No more overbooking — slots update in real time</li>
+          <li class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> Only approved, vetted staff can guide treks</li>
+          <li class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> Full booking and trek history, always accessible</li>
+          <li class="mb-3"><i class="bi bi-check-circle-fill text-success"></i> Search treks, staff, and users in seconds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

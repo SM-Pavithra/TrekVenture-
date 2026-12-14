@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Manage Staff{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <div class="row g-4">
+    <div class="col-lg-3">
+      {% set active = 'staff' %}
+      {% include "admin/_sidebar.html" %}
+    </div>
+    <div class="col-lg-9">
+      <h2 class="mb-1">Trek Staff</h2>
+      <p class="text-muted mb-4">Approve new staff registrations or blacklist problematic ones.</p>
+
+      <div class="bg-white rounded-4 shadow-sm p-4">
+        {% if staff_list %}
+        <div class="table-responsive">
+          <table class="table table-trek align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Assigned Treks</th><th>Actions</th></tr></thead>
+            <tbody>
+              {% for s in staff_list %}
+              <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.phone or '—' }}</td>
+                <td><span class="status-pill status-{{ 'Open' if s.status=='approved' else ('Closed' if s.status=='blacklisted' else 'Pending') }}">{{ s.status }}</span></td>
+                <td>{{ s.assigned_treks|length }}</td>
+                <td class="d-flex gap-2">
+                  {% if s.status == 'pending' %}
+                  <form method="POST" action="{{ url_for('admin.approve_staff', staff_id=s.id) }}">
+                    <button class="btn btn-sm btn-forest">Approve</button></form>
+                  {% endif %}
+                  {% if s.status != 'blacklisted' %}
+                  <form method="POST" action="{{ url_for('admin.blacklist_staff', staff_id=s.id) }}"
+                        onsubmit="return confirm('Blacklist this staff member?');">
+                    <button class="btn btn-sm btn-outline-danger">Blacklist</button></form>
+                  {% else %}
+                  <form method="POST" action="{{ url_for('admin.reinstate_staff', staff_id=s.id) }}">
+                    <button class="btn btn-sm btn-outline-forest">Reinstate</button></form>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state"><i class="bi bi-person-badge fs-1"></i><p>No staff registrations yet.</p></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

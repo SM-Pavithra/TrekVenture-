@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <div class="row g-4">
+    <div class="col-lg-3">
+      {% set active = 'dashboard' %}
+      {% include "admin/_sidebar.html" %}
+    </div>
+    <div class="col-lg-9">
+      <h2 class="mb-1">Welcome, {{ current_user.name }}</h2>
+      <p class="text-muted mb-4">Here's what's happening across TrekVenture.</p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-num">{{ stats.total_treks }}</div>
+            <div class="stat-label"><i class="bi bi-signpost-2-fill"></i> Total Treks</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-num">{{ stats.total_users }}</div>
+            <div class="stat-label"><i class="bi bi-people-fill"></i> Total Trekkers</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-num">{{ stats.total_staff }}</div>
+            <div class="stat-label"><i class="bi bi-person-badge-fill"></i> Total Staff</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-num">{{ stats.total_bookings }}</div>
+            <div class="stat-label"><i class="bi bi-journal-check"></i> Total Bookings</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-num">{{ stats.open_treks }}</div>
+            <div class="stat-label"><i class="bi bi-unlock-fill"></i> Open Treks</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card" style="border-left-color:#dc3545;">
+            <div class="stat-num">{{ stats.pending_staff }}</div>
+            <div class="stat-label"><i class="bi bi-hourglass-split"></i> Staff Awaiting Approval</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-4 shadow-sm p-4">
+        <h5 class="mb-3">Recent Bookings</h5>
+        {% if recent_bookings %}
+        <div class="table-responsive">
+          <table class="table table-trek align-middle">
+            <thead><tr><th>Trekker</th><th>Trek</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for b in recent_bookings %}
+              <tr>
+                <td>{{ b.trekker.name }}</td>
+                <td>{{ b.trek.name }}</td>
+                <td>{{ b.booking_date.strftime('%d %b %Y') }}</td>
+                <td><span class="status-pill status-{{ b.status }}">{{ b.status }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No bookings yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <h2 class="mb-1">Hey, {{ current_user.name.split(' ')[0] }} <i class="bi bi-emoji-sunglasses"></i></h2>
+  <p class="text-muted mb-4">Ready for your next adventure?</p>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-num">{{ my_bookings|length }}</div>
+        <div class="stat-label"><i class="bi bi-journal-check"></i> Active Bookings</div>
+      </div>
+    </div>
+    <div class="col-md-8 d-flex align-items-center gap-3 flex-wrap">
+      <a href="{{ url_for('user.browse_treks') }}" class="btn btn-forest"><i class="bi bi-compass"></i> Explore Open Treks</a>
+      <a href="{{ url_for('user.history') }}" class="btn btn-outline-forest"><i class="bi bi-clock-history"></i> View Full History</a>
+      <a href="{{ url_for('user.profile') }}" class="btn btn-outline-forest"><i class="bi bi-person"></i> Edit Profile</a>
+    </div>
+  </div>
+
+  <h4 class="mb-3">Featured Open Treks</h4>
+  {% if open_treks %}
+  <div class="row g-4">
+    {% for trek in open_treks %}
+    <div class="col-md-3">
+      <div class="trek-card">
+        <img src="{{ trek.image_url }}" alt="{{ trek.name }}">
+        <div class="card-body">
+          <h6 class="mb-1">{{ trek.name }}</h6>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }}</p>
+          <a href="{{ url_for('user.trek_detail', trek_id=trek.id) }}" class="btn btn-forest btn-sm w-100">View</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-muted">No open treks right now — check back soon!</p>
+  {% endif %}
+</div>
+{% endblock %}

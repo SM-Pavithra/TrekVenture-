@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <h2 class="mb-1">Welcome, {{ current_user.name }}</h2>
+  <p class="text-muted mb-4">Manage the treks assigned to you.</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-num">{{ treks|length }}</div>
+        <div class="stat-label"><i class="bi bi-signpost-2-fill"></i> Assigned Treks</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-num">{{ total_participants }}</div>
+        <div class="stat-label"><i class="bi bi-people-fill"></i> Total Participants</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-num">{{ treks|selectattr('status','equalto','Open')|list|length }}</div>
+        <div class="stat-label"><i class="bi bi-unlock-fill"></i> Currently Open</div>
+      </div>
+    </div>
+  </div>
+
+  {% if treks %}
+  <div class="row g-4">
+    {% for trek in treks %}
+    <div class="col-md-4">
+      <div class="trek-card">
+        <img src="{{ trek.image_url }}" alt="{{ trek.name }}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="mb-0">{{ trek.name }}</h5>
+            <span class="status-pill status-{{ trek.status }}">{{ trek.status }}</span>
+          </div>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }}</p>
+          <p class="small mb-3">{{ trek.booked_count }}/{{ trek.total_slots }} booked</p>
+          <a href="{{ url_for('staff.trek_detail', trek_id=trek.id) }}" class="btn btn-forest btn-sm w-100">Manage Trek</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state bg-white rounded-4"><i class="bi bi-signpost-2 fs-1"></i><p>No treks assigned to you yet. Check back after the admin assigns one.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

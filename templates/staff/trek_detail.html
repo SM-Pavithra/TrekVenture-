@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ trek.name }} — Manage{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <a href="{{ url_for('staff.dashboard') }}" class="text-decoration-none text-muted small"><i class="bi bi-arrow-left"></i> Back to dashboard</a>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-5">
+      <img src="{{ trek.image_url }}" class="img-fluid rounded-4 shadow mb-3" alt="{{ trek.name }}">
+      <div class="bg-white rounded-4 shadow-sm p-4">
+        <h4>{{ trek.name }}</h4>
+        <p class="text-muted mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }}</p>
+        <p class="mb-2"><span class="difficulty-pill difficulty-{{ trek.difficulty }}">{{ trek.difficulty }}</span>
+          <span class="status-pill status-{{ trek.status }}">{{ trek.status }}</span></p>
+        <p class="small text-muted">{{ trek.start_date.strftime('%d %b %Y') }} — {{ trek.end_date.strftime('%d %b %Y') }} &middot; {{ trek.duration }} days</p>
+        <p>{{ trek.description or "No description provided." }}</p>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+        <h5 class="mb-3">Update Trek</h5>
+        <form method="POST" action="{{ url_for('staff.update_trek', trek_id=trek.id) }}" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small">Available Slots</label>
+            <input type="number" min="0" max="{{ trek.total_slots }}" class="form-control" name="available_slots" value="{{ trek.available_slots }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small">Status</label>
+            <select class="form-select" name="status">
+              {% for st in ['Approved','Open','Closed','Completed'] %}
+              <option value="{{ st }}" {{ 'selected' if trek.status == st }}>{{ st }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-forest">Save Updates</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-4 shadow-sm p-4 mb-4 d-flex gap-2 flex-wrap">
+        <form method="POST" action="{{ url_for('staff.mark_trek', trek_id=trek.id) }}">
+          <input type="hidden" name="mark_status" value="Open">
+          <button class="btn btn-outline-forest btn-sm">Mark as Started (Open)</button>
+        </form>
+        <form method="POST" action="{{ url_for('staff.mark_trek', trek_id=trek.id) }}"
+              onsubmit="return confirm('Mark this trek as completed? This will close all bookings.');">
+          <input type="hidden" name="mark_status" value="Completed">
+          <button class="btn btn-outline-danger btn-sm">Mark as Completed</button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-4 shadow-sm p-4">
+        <h5 class="mb-3">Registered Participants ({{ participants|length }})</h5>
+        {% if participants %}
+        <div class="table-responsive">
+          <table class="table table-trek align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Booked On</th></tr></thead>
+            <tbody>
+              {% for p in participants %}
+              <tr>
+                <td>{{ p.trekker.name }}</td>
+                <td>{{ p.trekker.email }}</td>
+                <td>{{ p.trekker.phone or '—' }}</td>
+                <td>{{ p.booking_date.strftime('%d %b %Y') }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No participants registered yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

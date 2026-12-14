@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <div class="row g-4">
+    <div class="col-lg-3">
+      {% set active = 'search' %}
+      {% include "admin/_sidebar.html" %}
+    </div>
+    <div class="col-lg-9">
+      <h2 class="mb-1">Search</h2>
+      <p class="text-muted mb-4">Find treks, staff, or users by name or location.</p>
+
+      <form method="GET" class="mb-4">
+        <div class="input-group input-group-lg">
+          <input type="text" name="q" class="form-control" placeholder="Search by name, location..." value="{{ q }}">
+          <button class="btn btn-forest"><i class="bi bi-search"></i> Search</button>
+        </div>
+      </form>
+
+      {% if q %}
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="bg-white rounded-4 shadow-sm p-4">
+            <h6 class="text-uppercase text-muted small">Treks ({{ trek_results|length }})</h6>
+            {% for t in trek_results %}
+              <div class="d-flex justify-content-between border-bottom py-2">
+                <span>{{ t.name }} — {{ t.location }}</span>
+                <span class="status-pill status-{{ t.status }}">{{ t.status }}</span>
+              </div>
+            {% else %}<p class="text-muted small mb-0">No matching treks.</p>{% endfor %}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="bg-white rounded-4 shadow-sm p-4">
+            <h6 class="text-uppercase text-muted small">Staff ({{ staff_results|length }})</h6>
+            {% for s in staff_results %}
+              <div class="border-bottom py-2">{{ s.name }} <span class="text-muted small">{{ s.email }}</span></div>
+            {% else %}<p class="text-muted small mb-0">No matching staff.</p>{% endfor %}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="bg-white rounded-4 shadow-sm p-4">
+            <h6 class="text-uppercase text-muted small">Users ({{ user_results|length }})</h6>
+            {% for u in user_results %}
+              <div class="border-bottom py-2">{{ u.name }} <span class="text-muted small">{{ u.email }}</span></div>
+            {% else %}<p class="text-muted small mb-0">No matching users.</p>{% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Explore Treks{% endblock %}
+{% block content %}
+<div class="container section-pad" style="padding-top:2.5rem;">
+  <h2 class="mb-1">Explore Open Treks</h2>
+  <p class="text-muted mb-4">Filter by location or difficulty to find your next adventure.</p>
+
+  <form method="GET" class="row g-2 mb-4 bg-white p-3 rounded-4 shadow-sm">
+    <div class="col-md-4">
+      <input type="text" name="q" class="form-control" placeholder="Search trek name..." value="{{ keyword }}">
+    </div>
+    <div class="col-md-3">
+      <input type="text" name="location" class="form-control" placeholder="Location" value="{{ location }}">
+    </div>
+    <div class="col-md-3">
+      <select name="difficulty" class="form-select">
+        <option value="">Any difficulty</option>
+        {% for d in ['Easy','Moderate','Hard'] %}
+        <option value="{{ d }}" {{ 'selected' if difficulty == d }}>{{ d }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-forest w-100"><i class="bi bi-funnel-fill"></i> Filter</button>
+    </div>
+  </form>
+
+  {% if treks %}
+  <div class="row g-4">
+    {% for trek in treks %}
+    <div class="col-md-4">
+      <div class="trek-card">
+        <img src="{{ trek.image_url }}" alt="{{ trek.name }}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="mb-0">{{ trek.name }}</h5>
+            <span class="difficulty-pill difficulty-{{ trek.difficulty }}">{{ trek.difficulty }}</span>
+          </div>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location }} &middot; {{ trek.duration }} days</p>
+          <p class="small mb-3">{{ trek.available_slots }}/{{ trek.total_slots }} slots left</p>
+          <a href="{{ url_for('user.trek_detail', trek_id=trek.id) }}" class="btn btn-forest btn-sm w-100">View & Book</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state bg-white rounded-4"><i class="bi bi-emoji-frown fs-1"></i><p>No treks match your filters. Try broadening your search.</p></div>
+  {% endif %}
+</div>
+{% endblock %}
